@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#efe6d3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23ffbd33' cx='16' cy='16' r='14'/%3E%3Cpath d='M9 15v-3m14 0v3M11 20q5 6 10 0' fill='none' stroke='%23653923' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>拾光少年游 · 青少年插画日记互动展览</title>
+    <script type="module" crossorigin src="./assets/index-DapSRT9E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjvPaYxl.css">
+  </head>
+  <body>
+    <main id="app">
+      <div class="warmth"></div>
+      <canvas id="city" aria-label="拾光少年游三维城市。用方向键驾驶，按 E 探索附近的地标。"></canvas>
+      <div class="grain"></div>
+      <header class="mast">
+        <div class="logo">
+          <h1>拾光少年游</h1><span class="seal">广州</span>
+        </div>
+        <div class="subtitle">青少年插画日记互动展览</div>
+      </header>
+      <nav class="tools" aria-label="工具">
+        <button
+          id="music"
+          class="round"
+          title="开启音乐"
+          aria-label="开启音乐"
+          aria-pressed="false"
+          data-icon="music"
+        ></button>
+        <button id="full" class="round" title="全屏" aria-label="全屏" data-icon="full"></button>
+        <button id="help" class="round" title="游览指南" aria-label="游览指南" data-icon="help"></button>
+      </nav>
+      <div id="labels"></div>
+      <div id="arrow">
+        <svg viewBox="0 0 30 25">
+          <path
+            d="M5 4Q2 4 4 8L13 21Q15 24 17 21L26 8Q28 4 25 4Z"
+            fill="#ff8b23"
+            stroke="white"
+            stroke-width="3"
+          />
+        </svg>
+      </div>
+      <div class="shortcuts">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 驾驶小车</span>
+        <i></i><span><b data-icon="drag"></b> 拖动旋转</span> <i></i
+        ><span><b data-icon="wheel"></b> 滚轮缩放</span> <i></i><span><kbd>E</kbd> 互动</span> <i></i
+        ><span><b data-icon="book"></b> 点击画架看原画</span>
+      </div>
+      <div class="actions">
+        <button
+          id="reset"
+          class="round"
+          aria-label="重置小车"
+          title="重置小车 (R)"
+          data-icon="reset"
+        ></button>
+        <button id="streetbook" class="round" title="建设新村原画" aria-label="看建设新村原画"><b data-icon="book"></b><span>看原画</span></button>
+        <button id="home" class="round" aria-label="全景地图" title="全景地图 (M)" data-icon="map"></button>
+      </div>
+      <div class="pad">
+        <button data-move="ArrowUp" aria-label="前进">↑</button>
+        <button data-move="ArrowLeft" aria-label="左转">←</button>
+        <button data-move="ArrowDown" aria-label="后退">↓</button>
+        <button data-move="ArrowRight" aria-label="右转">→</button>
+      </div>
+      <aside id="info" hidden>
+        <h2></h2>
+        <p></p>
+        <div class="info-buttons">
+          <button id="explore"></button>
+          <button id="browse"></button>
+        </div>
+      </aside>
+      <dialog id="album" aria-labelledby="reader-name">
+        <div id="artboard"><img id="original" alt="原画" /></div>
+        <header class="reader-header">
+          <div class="album-title">
+            <h2 id="reader-name"></h2>
+            <span id="work-number" aria-live="polite"></span>
+          </div>
+          <button
+            class="round"
+            id="reader-zoom"
+            aria-label="放大原画"
+            title="放大原画"
+            data-icon="in"
+          ></button>
+          <button
+            class="round"
+            id="reader-close"
+            aria-label="关闭原画"
+            title="关闭原画"
+            data-icon="close"
+          ></button>
+        </header>
+        <footer class="reader-turn">
+          <button id="previous" class="round" title="上一幅" aria-label="上一幅" data-icon="left"></button>
+          <span id="page-count" aria-live="polite"></span>
+          <button id="next" class="round" title="下一幅" aria-label="下一幅" data-icon="right"></button>
+        </footer>
+      </dialog>
+      <dialog id="guide">
+        <button id="close" title="关闭" aria-label="关闭" data-icon="close"></button>
+        <h2>游览指南</h2>
+        <p>点街角的店铺看建设新村，或切到全城地图，从广场开车出发。</p>
+        <ul>
+          <li><strong>W S　或　↑ ↓</strong>前进 · 倒车</li>
+          <li><strong>A D　或　← →</strong>向左 · 向右转</li>
+          <li><strong>鼠标拖动 / 滚轮</strong>旋转 · 缩放</li>
+          <li><strong>E　或　Enter</strong>靠近后进入</li>
+          <li><strong>M　/　R</strong>切换地图与街角 · 重置小车</li>
+          <li><strong>Esc</strong>返回上一个视角</li>
+        </ul>
+        <p>点画架或手绘立片可看原画，按左右键翻页。想去内心世界，试试开到老洋房旁的星星拱门。</p>
+        <button id="start">继续游览</button>
+      </dialog>
+      <div id="loading" role="status">正在展开城市地图…</div>
+    </main>
+  </body>
+</html>
