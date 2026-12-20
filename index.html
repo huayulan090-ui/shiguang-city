@@ -9,21 +9,22 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23ffbd33' cx='16' cy='16' r='14'/%3E%3Cpath d='M9 15v-3m14 0v3M11 20q5 6 10 0' fill='none' stroke='%23653923' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <title>拾光少年游 · 青少年插画日记互动展览</title>
-    <script type="module" crossorigin src="./assets/index-DapSRT9E.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BjvPaYxl.css">
+    <script type="module" crossorigin src="./assets/index-yaUJ7wG9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPHv3oIj.css">
   </head>
   <body>
-    <main id="app">
+    <main id="app" data-mode="loading">
       <div class="warmth"></div>
       <canvas id="city" aria-label="拾光少年游三维城市。用方向键驾驶，按 E 探索附近的地标。"></canvas>
-      <div class="grain"></div>
       <header class="mast">
         <div class="logo">
-          <h1>拾光少年游</h1><span class="seal">广州</span>
+          <h1>拾光少年游</h1>
+          <span class="seal">广州</span>
         </div>
         <div class="subtitle">青少年插画日记互动展览</div>
       </header>
       <nav class="tools" aria-label="工具">
+        <button id="create" class="round">✎ 自由创作</button>
         <button
           id="music"
           class="round"
@@ -60,8 +61,10 @@
           title="重置小车 (R)"
           data-icon="reset"
         ></button>
-        <button id="streetbook" class="round" title="建设新村原画" aria-label="看建设新村原画"><b data-icon="book"></b><span>看原画</span></button>
-        <button id="home" class="round" aria-label="全景地图" title="全景地图 (M)" data-icon="map"></button>
+        <button id="streetbook" class="round" title="建设新村原画" aria-label="看建设新村原画">
+          <b data-icon="book"></b><span>看原画</span>
+        </button>
+        <button id="home" class="round" aria-label="全城地图" title="全城地图 (M)" data-icon="map"></button>
       </div>
       <div class="pad">
         <button data-move="ArrowUp" aria-label="前进">↑</button>
@@ -120,7 +123,7 @@
         <p>点画架或手绘立片可看原画，按左右键翻页。想去内心世界，试试开到老洋房旁的星星拱门。</p>
         <button id="start">继续游览</button>
       </dialog>
-      <div id="loading" role="status">正在展开城市地图…</div>
+      <div id="loading" role="status">正在展开街景…</div>
     </main>
   </body>
 </html>
